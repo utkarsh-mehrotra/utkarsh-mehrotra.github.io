@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Utkarsh Mehrotra | Chief Engineer, Samsung</title>
-<meta name="description" content="Utkarsh Mehrotra builds financially correct distributed systems: payment reconciliation, real-time fraud detection, and multi-market lending infrastructure. Chief Engineer at Samsung; ex-Cisco.">
+<title>Utkarsh Mehrotra | Chief Engineer, Samsung Research</title>
+<meta name="description" content="Backend / distributed systems engineer. Chief Engineer at Samsung Research, Bengaluru. 8+ years building the backend for systems where errors cost money: payments, lending, fraud.">
 <meta name="author" content="Utkarsh Mehrotra">
 <link rel="canonical" href="https://utkarsh-mehrotra.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Utkarsh Mehrotra | Chief Engineer, Samsung">
-<meta property="og:description" content="Financially correct distributed systems: payments, fraud detection, and lending infrastructure.">
+<meta property="og:title" content="Utkarsh Mehrotra | Chief Engineer, Samsung Research">
+<meta property="og:description" content="Backend for systems where errors cost money: payments, lending, fraud.">
 <meta property="og:url" content="https://utkarsh-mehrotra.github.io/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
@@ -20,7 +20,7 @@
   "@type": "Person",
   "name": "Utkarsh Mehrotra",
   "jobTitle": "Chief Engineer",
-  "worksFor": { "@type": "Organization", "name": "Samsung Electronics" },
+  "worksFor": { "@type": "Organization", "name": "Samsung Research" },
   "alumniOf": [
     { "@type": "CollegeOrUniversity", "name": "Birla Institute of Technology and Science, Pilani" },
     { "@type": "CollegeOrUniversity", "name": "Dr. APJ Abdul Kalam Technical University" }
@@ -203,7 +203,6 @@
   .hero h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
   .hero .role { font-size: 1rem; color: var(--ink2); margin-bottom: 18px; }
   .hero .pitch { font-size: 1.15rem; line-height: 1.55; color: var(--ink); max-width: 600px; margin-bottom: 20px; letter-spacing: -0.01em; }
-  .hero .tags { font-size: 0.82rem; color: var(--ink3); margin-bottom: 20px; }
   .hero-links { display: flex; gap: 10px; flex-wrap: wrap; }
   .hero-links a {
     font-size: 0.82rem;
@@ -230,9 +229,23 @@
   }
   .section-sub { font-size: 0.88rem; color: var(--ink3); margin: -18px 0 24px; }
 
-  /* ── About ── */
-  .about-text { font-size: 0.95rem; color: var(--ink2); max-width: 600px; line-height: 1.75; }
-  .about-text + .about-text { margin-top: 14px; }
+
+  .whoami {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--ink2);
+    background: var(--bg-accent);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+  .whoami .k { color: var(--ink3); }
+  .principles { list-style: none; max-width: 600px; }
+  .principles li { font-size: 0.95rem; color: var(--ink2); padding: 6px 0 6px 16px; position: relative; }
+  .principles li::before { content: '·'; position: absolute; left: 0; color: var(--ink3); }
 
   /* ── Writing ── */
   .writing-grid { display: grid; gap: 20px; }
@@ -366,7 +379,7 @@
       <a href="#about" class="optional">About</a>
       <a href="#writing">Writing</a>
       <a href="#experience">Experience</a>
-      <a href="#projects" class="optional-sm">Projects</a>
+      <a href="#projects" class="optional-sm">Side work</a>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -380,9 +393,13 @@
   <!-- Hero -->
   <header class="hero">
     <h1>Utkarsh Mehrotra</h1>
-    <p class="role">Chief Engineer, Lending Platform · Samsung Electronics</p>
-    <p class="pitch">I build financially correct distributed systems: payments, fraud detection and lending infrastructure that stay correct under retries, outages and scale.</p>
-    <p class="tags">8+ years · Ex-Cisco · MEng CS, BITS Pilani</p>
+    <p class="role">Backend / distributed systems engineer · Chief Engineer at Samsung Research, Bengaluru</p>
+    <p class="pitch">8+ years building the backend for systems where errors cost money: payments, lending, fraud.</p>
+    <pre class="whoami"><span class="k">$ whoami</span>
+<span class="k">role    </span>  Chief Engineer, Samsung Research - device-financing lending platform
+<span class="k">scope   </span>  purchase journey → payments → loan lifecycle → reconciliation, across 10 markets
+<span class="k">before  </span>  Western Union, fraud detection (2025, 6 mo) · Cisco, 5 yrs enterprise backend (2020-24)
+<span class="k">building</span>  self-evolving knowledge systems + multi-agent orchestration (startup)</pre>
     <div class="hero-links">
       <a href="mailto:h20180038g@alumni.bits-pilani.ac.in" class="primary">Get in touch</a>
       <a href="#writing">Read my writing</a>
@@ -392,9 +409,13 @@
 
   <!-- About -->
   <section id="about">
-    <h2>About</h2>
-    <p class="about-text">I lead backend architecture for Samsung's device-financing lending platform, live in Thailand, Indonesia, the Philippines and India. The work is real-time payment reconciliation, loan-lifecycle correctness and making each new market a configuration change rather than a code fork.</p>
-    <p class="about-text">Across Samsung, Western Union and Cisco, the thread is the same: systems where a wrong answer costs money. That means fraud scoring that must act before funds settle, and the entitlement and pricing platforms that quoting, invoicing and finance depend on. The hard part is rarely throughput. It's exactly-once effects over unreliable payment rails, auditability, and keeping guarantees intact through partial failure, and that's what I write about below.</p>
+    <h2>How I think about systems</h2>
+    <ul class="principles">
+      <li>Correctness under failure first, throughput second.</li>
+      <li>Exactly-once is a design constraint, not a Kafka setting: idempotency keys, transactional outbox, sagas.</li>
+      <li>Money systems need audit trails: event sourcing, bitemporal state, deterministic replay.</li>
+      <li>APIs are products: versioned contracts, backward compatibility, consumers you can name.</li>
+    </ul>
   </section>
 
   <!-- Writing -->
@@ -434,61 +455,71 @@
     <div class="exp-item">
       <div class="exp-meta">June 2025 – Present</div>
       <h3>Chief Engineer</h3>
-      <div class="exp-company">Samsung Electronics · Bengaluru</div>
+      <div class="exp-company">Samsung Research · Bengaluru</div>
+      <p class="exp-roles">Technical direction for the lending platform behind Samsung's device financing in India, Thailand, Vietnam, Philippines, Indonesia, Brazil, Peru, Taiwan, Morocco and Pakistan.</p>
       <ul>
-        <li>Set the technical direction for Samsung's lending platform across <strong>4 markets</strong> (Thailand, Indonesia, Philippines, India). I own the architecture roadmap, run design reviews across the backend teams, and make the cross-team calls on service boundaries, data ownership and event-streaming topology.</li>
-        <li>Architected the real-time payment reconciliation engine that matches every repayment against loan records with exactly-once semantics. It replaced manual reconciliation and cut settlement turnaround from <strong>T+2 to near real-time</strong> in every market.</li>
-        <li>Designed an idempotent loan-lifecycle state machine that stays correct under retries, duplicate events and partial failures from third-party payment rails. Loan state is strongly consistent, while reporting runs on eventual consistency.</li>
-        <li>Made market onboarding config-driven, so launching a new market takes <strong>days instead of weeks</strong> with no core code changes.</li>
-        <li>Mentor senior engineers on distributed-systems design, and set the platform-wide standards for idempotency, failure handling and reconciliation audits.</li>
+        <li>End-to-end flow: purchase journey, payments, loan lifecycle, reconciliation.</li>
+        <li>Real-time payment reconciliation: settlement from <strong>T+2 to near real-time</strong>.</li>
+        <li>Config-driven market onboarding: new market launches from <strong>weeks to days</strong>.</li>
+        <li>Loan-state and ledger correctness across partial payments, retries, reversals and late callbacks from payment providers.</li>
+        <li>Java, Spring Boot, Kafka, Flink, ClickHouse, Redis.</li>
       </ul>
     </div>
 
     <div class="exp-item">
       <div class="exp-meta">Jan 2025 – June 2025</div>
-      <h3>Lead Software Engineer</h3>
+      <h3>Lead Software Engineer (contract)</h3>
       <div class="exp-company">Western Union · Pune</div>
+      <p class="exp-roles">Fraud detection and payments infrastructure.</p>
       <ul>
-        <li>Led the redesign of fraud detection from batch to a streaming pipeline (Kafka, Flink, Spark Streaming) handling <strong>100M+ events/day</strong> at sub-second latency. This moved intervention ahead of settlement and shrank the exposure window from minutes to under a second.</li>
-        <li>Decoupled fraud rules from the deploy cycle, so analysts could ship new fraud rules without waiting for an engineering release.</li>
+        <li>Moved fraud scoring from batch to streaming (Kafka, Flink) so decisions land before settlement.</li>
+        <li>Decoupled fraud rules from the deploy cycle: rule changes without a release.</li>
       </ul>
     </div>
 
     <div class="exp-item">
       <div class="exp-meta">Jan 2020 – Dec 2024</div>
-      <h3>Software Engineer 3 · Software Engineer 2</h3>
+      <h3>Software Engineer 2 → 3</h3>
       <div class="exp-company">Cisco · Bengaluru</div>
+      <p class="exp-roles">Backend for enterprise entitlement and pricing platforms.</p>
       <ul>
-        <li>Led the Neo4j → Amazon Neptune migration with full Gremlin traversal parity: <strong>~$150K/year saved</strong>, zero downtime and no query-performance regression.</li>
-        <li>Led the monolith → microservices migration (Spring Boot, AWS ECS) of the entitlement and order platform that feeds Cisco's quoting, invoicing and finance systems.</li>
-        <li>Built the observability stack (ELK, Prometheus, Grafana) that cut <strong>MTTR by 50%+</strong> on a platform used by hundreds of engineering teams.</li>
-        <li>Set platform-wide standards: canonical API contracts across <strong>10+ enterprise systems</strong>, an RBAC framework adopted by <strong>300+ teams</strong>, and the migration playbooks the team adopted. I also mentored the team's junior engineers.</li>
+        <li>Designed and ran REST and gRPC service APIs; set platform-wide API standards and canonical contracts across <strong>10+ enterprise systems</strong>.</li>
+        <li>Broke a monolith into microservices; owned service boundaries, data ownership and rollout.</li>
+        <li>Polyglot persistence: MongoDB and SQL for transactional data, Neo4j then Neptune for relationship-heavy queries (migration: zero downtime, <strong>~$150K/yr saved</strong>).</li>
+        <li>Hybrid deployments across on-prem and AWS (ECS).</li>
+        <li>Platform RBAC framework adopted by <strong>300+ teams</strong>.</li>
+        <li>Observability stack (ELK, Prometheus, Grafana) that cut <strong>MTTR by 50%+</strong>.</li>
       </ul>
     </div>
   </section>
 
-  <!-- Independent work -->
+  <!-- Side work -->
   <section id="projects">
-    <h2>Independent Work</h2>
-    <p class="section-sub">Fintech systems I build outside work, each focused on one hard correctness problem and backed by tests, measurements and a written design.</p>
+    <h2>Side work</h2>
 
     <div class="project-item">
-      <h3>Deterministic backtesting engine · Indian equities &amp; F&amp;O</h3>
-      <p>Strategies come in as a closed JSON spec, never as code, and run with strict signal@t → fill@t+1 timing, point-in-time data, real transaction costs, margin checks and option-chain fills. The same strategy, data and engine version always produce byte-identical results, covered by 500+ tests.</p>
-      <div class="project-tags"><span class="ptag">Python</span><span class="ptag">Polars</span><span class="ptag">Determinism</span><span class="ptag">Point-in-time data</span></div>
+      <h3>Backtesting engine</h3>
+      <p>Deterministic NSE/BSE equities + F&amp;O engine, 500+ tests.</p>
+      <div class="project-tags"><span class="ptag">Python</span><span class="ptag">Polars</span></div>
     </div>
 
     <div class="project-item">
       <h3>Bitemporal loan servicing engine <span class="status-wip">In progress</span></h3>
-      <p>Tackles the hardest problem in lending software: a payment dated 3 March that arrives on 20 March. The design event-sources loans on two time axes (when it happened, when we learned it), so backdated payments, reversals and rate changes recompute interest, fees and delinquency deterministically, and any past view stays reproducible for audit.</p>
-      <div class="project-tags"><span class="ptag">Event sourcing</span><span class="ptag">Bitemporal data</span><span class="ptag">Property-based testing</span></div>
+      <p>Event sourcing, backdated payments.</p>
+      <div class="project-tags"><span class="ptag">Event sourcing</span><span class="ptag">Bitemporal data</span></div>
     </div>
 
     <div class="project-item">
-      <h3>High-contention double-entry ledger <span class="status-wip">In progress</span></h3>
-      <p>Targets strictly serializable transfers when a few hot accounts take most of the traffic. The design uses single-writer partitions with batched commit instead of row locks, and exactly-once transfers under client retries. Verification is planned through deterministic simulation testing (seeded crashes, torn writes, reordering) and checked histories.</p>
+      <h3>Double-entry ledger <span class="status-wip">In progress</span></h3>
+      <p>Serializable transfers, deterministic simulation testing, TLA+.</p>
       <div class="project-tags"><span class="ptag">Serializability</span><span class="ptag">Deterministic simulation</span><span class="ptag">TLA+</span></div>
     </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack">
+    <h2>Stack</h2>
+    <div class="project-tags"><span class="ptag">Java</span><span class="ptag">Spring Boot</span><span class="ptag">gRPC</span><span class="ptag">REST</span><span class="ptag">Kafka</span><span class="ptag">Flink</span><span class="ptag">Spark Streaming</span><span class="ptag">Python</span><span class="ptag">TypeScript</span><span class="ptag">Postgres</span><span class="ptag">MongoDB</span><span class="ptag">ClickHouse</span><span class="ptag">Redis</span><span class="ptag">Neo4j / Neptune</span><span class="ptag">AWS</span><span class="ptag">Terraform</span><span class="ptag">Docker</span><span class="ptag">Kubernetes</span><span class="ptag">ELK</span><span class="ptag">Prometheus</span><span class="ptag">Grafana</span></div>
   </section>
 
   <!-- Education -->
@@ -528,7 +559,7 @@
   });
 
   // Scroll reveal
-  const revealSelector = 'section > h2, .about-text, .exp-item, .writing-card, .project-item, .edu-item';
+  const revealSelector = 'section > h2, .principles, .exp-item, .writing-card, .project-item, .edu-item';
   const revealEls = document.querySelectorAll(revealSelector);
   revealEls.forEach(el => el.classList.add('reveal'));
   const revealObserver = new IntersectionObserver((entries, observer) => {
