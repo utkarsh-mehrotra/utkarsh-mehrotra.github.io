@@ -230,6 +230,10 @@
   .section-sub { font-size: 0.88rem; color: var(--ink3); margin: -18px 0 24px; }
 
 
+  .hero .tags { font-size: 0.82rem; color: var(--ink3); margin-bottom: 20px; }
+  .about-text { font-size: 0.95rem; color: var(--ink2); max-width: 600px; line-height: 1.75; }
+  .about-text + .about-text { margin-top: 14px; }
+  .sub-h { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin: 28px 0 8px; }
   .whoami {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.8rem;
@@ -394,7 +398,8 @@
   <header class="hero">
     <h1>Utkarsh Mehrotra</h1>
     <p class="role">Backend / distributed systems engineer · Chief Engineer at Samsung Research, Bengaluru</p>
-    <p class="pitch">8+ years building the backend for systems where errors cost money: payments, lending, fraud.</p>
+    <p class="pitch">I build financially correct distributed systems: payments, fraud detection and lending infrastructure that stay correct under retries, outages and scale.</p>
+    <p class="tags">8+ years · Ex-Western Union · Ex-Cisco · MEng CS, BITS Pilani</p>
     <pre class="whoami"><span class="k">$ whoami</span>
 <span class="k">role    </span>  Chief Engineer, Samsung Research - device-financing lending platform
 <span class="k">scope   </span>  purchase journey → payments → loan lifecycle → reconciliation, across 10 markets
@@ -409,7 +414,11 @@
 
   <!-- About -->
   <section id="about">
-    <h2>How I think about systems</h2>
+    <h2>About</h2>
+    <p class="about-text">I lead backend architecture for Samsung's device-financing lending platform, live in 10 markets across Asia, Latin America and Africa: India, Thailand, Vietnam, the Philippines, Indonesia, Brazil, Peru, Taiwan, Morocco and Pakistan. The work spans the purchase journey, payments, the loan lifecycle and reconciliation: real-time payment reconciliation, loan-lifecycle correctness and making each new market a configuration change rather than a code fork.</p>
+    <p class="about-text">Across Samsung, Western Union and Cisco, the thread is the same: systems where a wrong answer costs money. That means fraud scoring that must act before funds settle, and the entitlement and pricing platforms that quoting, invoicing and finance depend on. The hard part is rarely throughput. It's exactly-once effects over unreliable payment rails, auditability, and keeping guarantees intact through partial failure, and that's what I write about below.</p>
+    <p class="about-text">Outside the day job, I'm building self-evolving knowledge systems and multi-agent orchestration at a startup.</p>
+    <h3 class="sub-h">How I think about systems</h3>
     <ul class="principles">
       <li>Correctness under failure first, throughput second.</li>
       <li>Exactly-once is a design constraint, not a Kafka setting: idempotency keys, transactional outbox, sagas.</li>
@@ -458,11 +467,12 @@
       <div class="exp-company">Samsung Research · Bengaluru</div>
       <p class="exp-roles">Technical direction for the lending platform behind Samsung's device financing in India, Thailand, Vietnam, Philippines, Indonesia, Brazil, Peru, Taiwan, Morocco and Pakistan.</p>
       <ul>
-        <li>End-to-end flow: purchase journey, payments, loan lifecycle, reconciliation.</li>
-        <li>Real-time payment reconciliation: settlement from <strong>T+2 to near real-time</strong>.</li>
-        <li>Config-driven market onboarding: new market launches from <strong>weeks to days</strong>.</li>
-        <li>Loan-state and ledger correctness across partial payments, retries, reversals and late callbacks from payment providers.</li>
-        <li>Java, Spring Boot, Kafka, Flink, ClickHouse, Redis.</li>
+        <li>Set the technical direction for the platform across <strong>10 markets</strong>, end to end from the purchase journey through payments, the loan lifecycle and reconciliation. I own the architecture roadmap, run design reviews across the backend teams, and make the cross-team calls on service boundaries, data ownership and event-streaming topology.</li>
+        <li>Architected the real-time payment reconciliation engine that matches every repayment against loan records with exactly-once semantics. It replaced manual reconciliation and cut settlement turnaround from <strong>T+2 to near real-time</strong> in every market.</li>
+        <li>Designed an idempotent loan-lifecycle state machine that keeps loan state and the ledger correct across partial payments, retries, reversals, duplicate events and late callbacks from third-party payment providers. Loan state is strongly consistent, while reporting runs on eventual consistency.</li>
+        <li>Made market onboarding config-driven, so launching a new market takes <strong>days instead of weeks</strong> with no core code changes.</li>
+        <li>Mentor senior engineers on distributed-systems design, and set the platform-wide standards for idempotency, failure handling and reconciliation audits.</li>
+        <li>Stack: Java, Spring Boot, Kafka, Flink, ClickHouse, Redis.</li>
       </ul>
     </div>
 
@@ -472,8 +482,8 @@
       <div class="exp-company">Western Union · Pune</div>
       <p class="exp-roles">Fraud detection and payments infrastructure.</p>
       <ul>
-        <li>Moved fraud scoring from batch to streaming (Kafka, Flink) so decisions land before settlement.</li>
-        <li>Decoupled fraud rules from the deploy cycle: rule changes without a release.</li>
+        <li>Led the redesign of fraud detection from batch to a streaming pipeline (Kafka, Flink, Spark Streaming) handling <strong>100M+ events/day</strong> at sub-second latency. Fraud decisions now land before settlement, shrinking the exposure window from minutes to under a second.</li>
+        <li>Decoupled fraud rules from the deploy cycle, so analysts could ship new fraud rules without waiting for an engineering release.</li>
       </ul>
     </div>
 
@@ -483,12 +493,10 @@
       <div class="exp-company">Cisco · Bengaluru</div>
       <p class="exp-roles">Backend for enterprise entitlement and pricing platforms.</p>
       <ul>
-        <li>Designed and ran REST and gRPC service APIs; set platform-wide API standards and canonical contracts across <strong>10+ enterprise systems</strong>.</li>
-        <li>Broke a monolith into microservices; owned service boundaries, data ownership and rollout.</li>
-        <li>Polyglot persistence: MongoDB and SQL for transactional data, Neo4j then Neptune for relationship-heavy queries (migration: zero downtime, <strong>~$150K/yr saved</strong>).</li>
-        <li>Hybrid deployments across on-prem and AWS (ECS).</li>
-        <li>Platform RBAC framework adopted by <strong>300+ teams</strong>.</li>
-        <li>Observability stack (ELK, Prometheus, Grafana) that cut <strong>MTTR by 50%+</strong>.</li>
+        <li>Led the Neo4j → Amazon Neptune migration with full Gremlin traversal parity: <strong>~$150K/year saved</strong>, zero downtime and no query-performance regression. Part of a polyglot persistence design: MongoDB and SQL for transactional data, the graph store for relationship-heavy queries.</li>
+        <li>Led the monolith → microservices migration (Spring Boot, AWS ECS) of the entitlement and order platform that feeds Cisco's quoting, invoicing and finance systems. I owned service boundaries, data ownership and rollout across hybrid on-prem and AWS deployments.</li>
+        <li>Built the observability stack (ELK, Prometheus, Grafana) that cut <strong>MTTR by 50%+</strong> on a platform used by hundreds of engineering teams.</li>
+        <li>Designed and ran the platform's REST and gRPC service APIs, and set platform-wide standards: canonical API contracts across <strong>10+ enterprise systems</strong>, an RBAC framework adopted by <strong>300+ teams</strong>, and the migration playbooks the team adopted. I also mentored the team's junior engineers.</li>
       </ul>
     </div>
   </section>
@@ -496,22 +504,23 @@
   <!-- Side work -->
   <section id="projects">
     <h2>Side work</h2>
+    <p class="section-sub">Fintech systems I build outside work, each focused on one hard correctness problem and backed by tests, measurements and a written design.</p>
 
     <div class="project-item">
-      <h3>Backtesting engine</h3>
-      <p>Deterministic NSE/BSE equities + F&amp;O engine, 500+ tests.</p>
-      <div class="project-tags"><span class="ptag">Python</span><span class="ptag">Polars</span></div>
+      <h3>Deterministic backtesting engine · NSE/BSE equities &amp; F&amp;O</h3>
+      <p>Strategies come in as a closed JSON spec, never as code, and run with strict signal@t → fill@t+1 timing, point-in-time data, real transaction costs, margin checks and option-chain fills. The same strategy, data and engine version always produce byte-identical results, covered by 500+ tests.</p>
+      <div class="project-tags"><span class="ptag">Python</span><span class="ptag">Polars</span><span class="ptag">Determinism</span><span class="ptag">Point-in-time data</span></div>
     </div>
 
     <div class="project-item">
       <h3>Bitemporal loan servicing engine <span class="status-wip">In progress</span></h3>
-      <p>Event sourcing, backdated payments.</p>
-      <div class="project-tags"><span class="ptag">Event sourcing</span><span class="ptag">Bitemporal data</span></div>
+      <p>Tackles the hardest problem in lending software: a payment dated 3 March that arrives on 20 March. The design event-sources loans on two time axes (when it happened, when we learned it), so backdated payments, reversals and rate changes recompute interest, fees and delinquency deterministically, and any past view stays reproducible for audit.</p>
+      <div class="project-tags"><span class="ptag">Event sourcing</span><span class="ptag">Bitemporal data</span><span class="ptag">Property-based testing</span></div>
     </div>
 
     <div class="project-item">
-      <h3>Double-entry ledger <span class="status-wip">In progress</span></h3>
-      <p>Serializable transfers, deterministic simulation testing, TLA+.</p>
+      <h3>High-contention double-entry ledger <span class="status-wip">In progress</span></h3>
+      <p>Targets strictly serializable transfers when a few hot accounts take most of the traffic. The design uses single-writer partitions with batched commit instead of row locks, and exactly-once transfers under client retries. Verification is planned through deterministic simulation testing (seeded crashes, torn writes, reordering) and checked histories.</p>
       <div class="project-tags"><span class="ptag">Serializability</span><span class="ptag">Deterministic simulation</span><span class="ptag">TLA+</span></div>
     </div>
   </section>
@@ -559,7 +568,7 @@
   });
 
   // Scroll reveal
-  const revealSelector = 'section > h2, .principles, .exp-item, .writing-card, .project-item, .edu-item';
+  const revealSelector = 'section > h2, .about-text, .principles, .exp-item, .writing-card, .project-item, .edu-item';
   const revealEls = document.querySelectorAll(revealSelector);
   revealEls.forEach(el => el.classList.add('reveal'));
   const revealObserver = new IntersectionObserver((entries, observer) => {
