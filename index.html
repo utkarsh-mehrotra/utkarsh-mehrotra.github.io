@@ -195,12 +195,15 @@
     .nav-links a.optional-sm { display: none; }
   }
 
+  /* ── Particle background ── */
+  /* width/height 100% of a fixed element = viewport minus scrollbar, so no horizontal scroll. */
+  .page-net { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
   /* ── Layout ── */
   .page { max-width: 720px; margin: 0 auto; padding: 0 24px; }
 
   /* ── Hero ── */
-  .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); position: relative; isolation: isolate; }
-  .hero-net { position: absolute; top: 0; left: 50%; transform: translateX(-50%); height: 100%; z-index: -1; pointer-events: none; }
+  .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
   .hero h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
   .hero .role { font-size: 1rem; color: var(--ink2); margin-bottom: 18px; }
   .hero .pitch { font-size: 1.15rem; line-height: 1.55; color: var(--ink); max-width: 600px; margin-bottom: 20px; letter-spacing: -0.01em; }
@@ -376,6 +379,7 @@
 </style>
 </head>
 <body>
+<canvas class="page-net" aria-hidden="true"></canvas>
 
 <nav class="site-nav" aria-label="Primary">
   <div class="nav-inner">
@@ -397,7 +401,6 @@
 
   <!-- Hero -->
   <header class="hero">
-    <canvas class="hero-net" aria-hidden="true"></canvas>
     <h1>Utkarsh Mehrotra</h1>
     <p class="role">Backend / distributed systems engineer · Chief Engineer at Samsung Research, Bengaluru</p>
     <p class="pitch">I build financially correct distributed systems: payments, fraud detection and lending infrastructure that stay correct under retries, outages and scale.</p>
@@ -583,32 +586,34 @@
   }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
   revealEls.forEach(el => revealObserver.observe(el));
 
-  // Hero particle network
+  // Page particle network (fixed background)
   (() => {
-    const hero = document.querySelector('.hero');
-    const canvas = hero && hero.querySelector('.hero-net');
+    const canvas = document.querySelector('.page-net');
     const ctx = canvas && canvas.getContext('2d');
     if (!ctx) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const LINK = 110, POINTER = 160;
-    let w = 0, h = 0, color = '', dots = [], pointer = null, raf = 0, visible = true;
+    let w = 0, h = 0, color = '', dots = [], pointer = null, raf = 0;
 
     const readColor = () => { color = getComputedStyle(document.documentElement).getPropertyValue('--link').trim(); };
+    const newDot = () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() * 2 - 1) * 0.25, vy: (Math.random() * 2 - 1) * 0.25
+    });
 
     const resize = () => {
-      const nw = document.documentElement.clientWidth, nh = hero.offsetHeight;
+      const nw = canvas.clientWidth, nh = canvas.clientHeight;
       if (nw === w && nh === h) return;
       w = nw; h = nh;
       const dpr = window.devicePixelRatio || 1;
-      canvas.style.width = w + 'px';
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Keep existing dots so mobile toolbar show/hide doesn't re-seed the field mid-scroll.
+      for (const p of dots) { p.x = Math.min(p.x, w); p.y = Math.min(p.y, h); }
       const n = Math.min(90, Math.round(w * h / 9000));
-      dots = Array.from({ length: n }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() * 2 - 1) * 0.25, vy: (Math.random() * 2 - 1) * 0.25
-      }));
+      while (dots.length < n) dots.push(newDot());
+      dots.length = n;
       request();
     };
 
@@ -645,31 +650,29 @@
       raf = 0;
       if (!reduced.matches) step();
       draw();
-      if (!reduced.matches && visible) request();
+      if (!reduced.matches) request();
     };
     // Reduced motion: one frame per request (resize, pointer, theme) instead of a loop.
-    function request() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+    // Browsers already stop requestAnimationFrame in hidden tabs, so no explicit pause is needed.
+    function request() { if (!raf) raf = requestAnimationFrame(frame); }
 
+    const clearPointer = () => { pointer = null; request(); };
     window.addEventListener('pointermove', e => {
-      const r = canvas.getBoundingClientRect();
-      pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
+      pointer = { x: e.clientX, y: e.clientY };
       if (reduced.matches) request();
     }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { pointer = null; request(); });
+    document.documentElement.addEventListener('pointerleave', clearPointer);
+    // Touch has no hover: drop the pointer when the finger lifts or the browser takes over to scroll.
+    window.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') clearPointer(); });
+    window.addEventListener('pointercancel', clearPointer);
 
     const recolor = () => { readColor(); request(); };
     new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
     reduced.addEventListener('change', request);
 
-    new ResizeObserver(resize).observe(hero);
-    window.addEventListener('resize', resize);
-
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) request();
-      else if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    }).observe(hero);
+    // Observing the canvas catches window resizes and scrollbar appearing/disappearing.
+    new ResizeObserver(resize).observe(canvas);
 
     readColor();
     resize();
