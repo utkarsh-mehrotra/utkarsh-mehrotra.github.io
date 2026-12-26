@@ -199,7 +199,8 @@
   .page { max-width: 720px; margin: 0 auto; padding: 0 24px; }
 
   /* ── Hero ── */
-  .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
+  .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); position: relative; isolation: isolate; }
+  .hero-net { position: absolute; top: 0; left: 50%; transform: translateX(-50%); height: 100%; z-index: -1; pointer-events: none; }
   .hero h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
   .hero .role { font-size: 1rem; color: var(--ink2); margin-bottom: 18px; }
   .hero .pitch { font-size: 1.15rem; line-height: 1.55; color: var(--ink); max-width: 600px; margin-bottom: 20px; letter-spacing: -0.01em; }
@@ -396,6 +397,7 @@
 
   <!-- Hero -->
   <header class="hero">
+    <canvas class="hero-net" aria-hidden="true"></canvas>
     <h1>Utkarsh Mehrotra</h1>
     <p class="role">Backend / distributed systems engineer · Chief Engineer at Samsung Research, Bengaluru</p>
     <p class="pitch">I build financially correct distributed systems: payments, fraud detection and lending infrastructure that stay correct under retries, outages and scale.</p>
@@ -580,6 +582,98 @@
     });
   }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
   revealEls.forEach(el => revealObserver.observe(el));
+
+  // Hero particle network
+  (() => {
+    const hero = document.querySelector('.hero');
+    const canvas = hero && hero.querySelector('.hero-net');
+    const ctx = canvas && canvas.getContext('2d');
+    if (!ctx) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const LINK = 110, POINTER = 160;
+    let w = 0, h = 0, color = '', dots = [], pointer = null, raf = 0, visible = true;
+
+    const readColor = () => { color = getComputedStyle(document.documentElement).getPropertyValue('--link').trim(); };
+
+    const resize = () => {
+      const nw = document.documentElement.clientWidth, nh = hero.offsetHeight;
+      if (nw === w && nh === h) return;
+      w = nw; h = nh;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.style.width = w + 'px';
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(90, Math.round(w * h / 9000));
+      dots = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() * 2 - 1) * 0.25, vy: (Math.random() * 2 - 1) * 0.25
+      }));
+      request();
+    };
+
+    const line = (a, b, max, alpha) => {
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d >= max) return;
+      ctx.globalAlpha = alpha * (1 - d / max);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < dots.length; i++) {
+        for (let j = i + 1; j < dots.length; j++) line(dots[i], dots[j], LINK, 0.18);
+        if (pointer) line(pointer, dots[i], POINTER, 0.5);
+      }
+      ctx.globalAlpha = 0.35;
+      ctx.beginPath();
+      for (const p of dots) { ctx.moveTo(p.x + 1.5, p.y); ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2); }
+      ctx.fill();
+    };
+
+    const step = () => {
+      for (const p of dots) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) { p.vx *= -1; p.x = Math.max(0, Math.min(w, p.x)); }
+        if (p.y < 0 || p.y > h) { p.vy *= -1; p.y = Math.max(0, Math.min(h, p.y)); }
+      }
+    };
+
+    const frame = () => {
+      raf = 0;
+      if (!reduced.matches) step();
+      draw();
+      if (!reduced.matches && visible) request();
+    };
+    // Reduced motion: one frame per request (resize, pointer, theme) instead of a loop.
+    function request() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+
+    window.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect();
+      pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (reduced.matches) request();
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { pointer = null; request(); });
+
+    const recolor = () => { readColor(); request(); };
+    new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+    reduced.addEventListener('change', request);
+
+    new ResizeObserver(resize).observe(hero);
+    window.addEventListener('resize', resize);
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) request();
+      else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    }).observe(hero);
+
+    readColor();
+    resize();
+  })();
 
   // Active nav link
   const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
